@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contador Regressivo</title>
+<meta name="description" content="Um contador regressivo simples com relógio digital, temas azul e vermelho e histórico da sessão.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contador Regressivo">
+<meta property="og:description" content="Contador regressivo com relógio digital, temas e histórico.">
+<meta property="og:image" content="__ZAPIA_SITE_ORIGIN__/_z/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="__ZAPIA_SITE_ORIGIN__/_z/og.png">
+<link rel="manifest" href="__ZAPIA_SITE_URL__/manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Contador">
+<link rel="apple-touch-icon" href="__ZAPIA_SITE_URL__/apple-touch-icon.png">
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#eef4ff;--accent:#2563eb;--accent2:#1d4ed8;--soft:#dbeafe;--glow:rgba(37,99,235,.18)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 16px 44px;background:radial-gradient(circle at 50% 0%,#fff 0,#eef4ff 55%,#e4edff 100%);transition:.25s}main{width:min(100%,520px);margin:0 auto}.clock-card,.app-card,.history-card{background:rgba(255,255,255,.88);border:1px solid rgba(148,163,184,.22);border-radius:24px;box-shadow:0 16px 45px rgba(15,23,42,.08);padding:22px;margin-bottom:16px}.clock-card{text-align:center;padding:18px 20px}.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#64748b;font-weight:750}.clock{font-variant-numeric:tabular-nums;font-size:clamp(32px,10vw,48px);font-weight:800;letter-spacing:.045em;color:#172033;margin-top:3px}.date{font-size:14px;color:#64748b;margin-top:2px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 18px}.head h1{font-size:25px;line-height:1.1;margin:0;letter-spacing:-.03em}.theme-switch{display:flex;gap:7px}.theme-btn{width:42px;height:42px;border:2px solid transparent;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 2px white,0 2px 8px #0002}.theme-btn.blue{background:#2563eb}.theme-btn.red-btn{background:#dc2626}.theme-btn[aria-pressed="true"]{border-color:#172033}
+.timer{font-variant-numeric:tabular-nums;text-align:center;font-size:clamp(48px,16vw,76px);font-weight:850;letter-spacing:.025em;color:var(--accent);padding:10px 0 18px;text-shadow:0 8px 24px var(--glow);transition:color .2s,text-shadow .2s}.timer.urgent{color:#dc2626;text-shadow:0 8px 24px rgba(220,38,38,.22)}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.field{text-align:center}.field label{display:block;color:#64748b;font-size:14px;font-weight:650;margin-bottom:7px}.field input{width:100%;height:52px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;text-align:center;font-size:19px;font-weight:700;color:#172033;outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions button{height:52px;border:0;border-radius:15px;font-size:16px;font-weight:750;cursor:pointer;touch-action:manipulation}.primary{background:var(--accent);color:white;box-shadow:0 8px 18px var(--glow)}.secondary{background:var(--soft);color:var(--accent2)}button:disabled{opacity:.55;cursor:not-allowed}.message{min-height:23px;text-align:center;color:var(--accent2);font-weight:650;font-size:14px;padding-top:10px}.history-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.history-title h2{font-size:18px;margin:0}.clear{color:var(--accent);border:0;background:transparent;font-weight:700;font-size:14px;min-height:44px;padding:0 4px;cursor:pointer}.history-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#f8fafc;border-radius:13px;padding:12px 13px;font-size:14px}.history-item strong{font-variant-numeric:tabular-nums;color:var(--accent2)}.history-item time{color:#64748b;font-size:12px;white-space:nowrap}.empty{text-align:center;color:#64748b;padding:13px 8px;font-size:14px}.footnote{text-align:center;color:#64748b;font-size:12px;margin:5px 8px 0}
+@media(min-width:600px){body{padding-top:30px}.app-card,.history-card{padding:26px}}
+</style>
+</head>
+<body>
+<main>
+<section class="clock-card" aria-label="Relógio atual">
+<div class="eyebrow">Agora são</div><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div>
+</section>
+<div class="head"><h1>Contador regressivo</h1><div class="theme-switch" aria-label="Tema azul"><button class="theme-btn blue" id="blueTheme" aria-label="Tema azul" aria-pressed="true"></button></div></div>
+<section class="app-card" aria-label="Controles do contador">
+<div class="timer" id="display" aria-live="polite">00:05:00</div>
+<div class="fields" aria-label="Definir duração">
+<div class="field"><label for="hours">Horas</label><input id="hours" type="number" min="0" max="99" value="0" inputmode="numeric"></div>
+<div class="field"><label for="minutes">Minutos</label><input id="minutes" type="number" min="0" max="59" value="5" inputmode="numeric"></div>
+<div class="field"><label for="seconds">Segundos</label><input id="seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></div>
+</div>
+<div class="actions"><button class="primary" id="startBtn">Iniciar</button><button class="secondary" id="resetBtn">Zerar</button></div>
+<div class="message" id="message" role="status">Defina o tempo e toque em iniciar.</div>
+</section>
+<section class="history-card" aria-label="Histórico">
+<div class="history-title"><h2>Histórico</h2><button class="clear" id="clearBtn">Limpar</button></div>
+<ul class="history-list" id="history"><li class="empty">Os contadores concluídos aparecerão aqui.</li></ul>
+</section>
+<p class="footnote">O histórico fica disponível enquanto esta página estiver aberta.</p>
+<noscript><p>Ative o JavaScript no navegador para usar o contador.</p></noscript>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), display=$('display'), message=$('message');
+let remaining=300, interval=null, running=false, initialDuration=300, historyItems=[];
+const pad=n=>String(n).padStart(2,'0');
+function fmt(total){const h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;return `${pad(h)}:${pad(m)}:${pad(s)}`}
+function render(){display.textContent=fmt(remaining);display.classList.toggle('urgent',remaining>0&&remaining<=10)}
+let audioContext=null;
+function enableAlarm(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){if(!audioContext)audioContext=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume()}}catch(e){}}
+function playAlarm(){try{if(!audioContext)return;const now=audioContext.currentTime;const osc=audioContext.createOscillator();const gain=audioContext.createGain();osc.type='sine';osc.frequency.value=880;osc.connect(gain);gain.connect(audioContext.destination);gain.gain.setValueAtTime(0,now);for(let i=0;i<4;i++){const start=now+i*.36;gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.22,start+.025);gain.gain.setValueAtTime(.22,start+.18);gain.gain.linearRampToValueAtTime(0,start+.23)}osc.start(now);osc.stop(now+1.35)}catch(e){}}
+function readInputs(){const h=Math.max(0,Math.min(99,parseInt($('hours').value,10)||0));const m=Math.max(0,Math.min(59,parseInt($('minutes').value,10)||0));const s=Math.max(0,Math.min(59,parseInt($('seconds').value,10)||0));return h*3600+m*60+s}
+function unlockInputs(disabled){['hours','minutes','seconds'].forEach(id=>$(id).disabled=disabled)}
+function addHistory(total){const now=new Date();historyItems.unshift({total,at:now});const ul=$('history');ul.innerHTML='';historyItems.slice(0,20).forEach(item=>{const li=document.createElement('li');li.className='history-item';const label=document.createElement('strong');label.textContent=fmt(item.total);const time=document.createElement('time');time.textContent=item.at.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});li.append(label,time);ul.append(li)});if(!historyItems.length)ul.innerHTML='<li class="empty">Os contadores concluídos aparecerão aqui.</li>'}
+$('startBtn').addEventListener('click',()=>{enableAlarm();if(running){clearInterval(interval);interval=null;running=false;$('startBtn').textContent='Continuar';unlockInputs(false);message.textContent='Contador pausado.';return}if(remaining<=0)remaining=readInputs();if(remaining<=0){message.textContent='Escolha uma duração maior que zero.';return}if($('startBtn').textContent==='Iniciar'){remaining=readInputs();initialDuration=remaining}if(remaining<=0){message.textContent='Escolha uma duração maior que zero.';return}running=true;unlockInputs(true);$('startBtn').textContent='Pausar';message.textContent='Contagem em andamento…';render();interval=setInterval(()=>{remaining--;render();if(remaining<=0){clearInterval(interval);interval=null;running=false;unlockInputs(false);$('startBtn').textContent='Iniciar';message.textContent='Tempo concluído!';playAlarm();addHistory(initialDuration);remaining=0}},1000)});
+$('resetBtn').addEventListener('click',()=>{clearInterval(interval);interval=null;running=false;remaining=readInputs();render();unlockInputs(false);$('startBtn').textContent='Iniciar';message.textContent='Contador zerado. Defina o tempo e inicie.'});
+['hours','minutes','seconds'].forEach(id=>$(id).addEventListener('input',()=>{if(!running){remaining=readInputs();initialDuration=remaining;render()}}));
+$('clearBtn').addEventListener('click',()=>{historyItems=[];$('history').innerHTML='<li class="empty">Os contadores concluídos aparecerão aqui.</li>'});
+function clock(){const now=new Date();$('clock').textContent=now.toLocaleTimeString('pt-BR',{hour12:false});$('date').textContent=now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}clock();setInterval(clock,1000);
+$('blueTheme').addEventListener('click',()=>{document.querySelector('meta[name="theme-color"]').content='#2563eb'});
+render();
+})();
+</script>
+</body>
+</html>
